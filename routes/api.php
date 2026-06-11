@@ -7,10 +7,10 @@ use App\Http\Controllers\Api\V1\AuthApiController;
 Route::prefix('v1')->group(function () {
     
     // Public APIs
-    Route::get('/tracking/{awb}', [PublicApiController::class, 'track']);
-    Route::post('/contact', [PublicApiController::class, 'contact']);
-    Route::post('/franchise', [PublicApiController::class, 'franchise']);
-    Route::post('/careers', [PublicApiController::class, 'careers']);
+    Route::get('/tracking/{awb}', [PublicApiController::class, 'track'])->middleware('throttle:tracking');
+    Route::post('/contact', [PublicApiController::class, 'contact'])->middleware('throttle:contact');
+    Route::post('/franchise', [PublicApiController::class, 'franchise'])->middleware('throttle:franchise');
+    Route::post('/careers', [PublicApiController::class, 'careers'])->middleware('throttle:careers');
 
     // Internal Authentication API
     Route::post('/login', [AuthApiController::class, 'login'])->middleware('throttle:5,1'); // Rate limit login strictly

@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Api\V1;
 
 use Illuminate\Foundation\Http\FormRequest;
+use App\Rules\ReCaptcha;
 
 class ContactRequest extends FormRequest
 {
@@ -19,6 +20,7 @@ class ContactRequest extends FormRequest
             'phone' => 'nullable|string|max:20',
             'subject' => 'required|string|max:255',
             'message' => 'required|string',
+            'recaptcha_token' => [env('RECAPTCHA_SECRET_KEY') ? 'required' : 'nullable', new ReCaptcha],
         ];
     }
 }

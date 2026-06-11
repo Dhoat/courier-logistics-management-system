@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Illuminate\Validation\ValidationException;
 
+use Illuminate\Support\Facades\Log;
+
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
@@ -35,6 +37,14 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $exceptions->render(function (ValidationException $e, Request $request) {
             if ($request->is('api/*')) {
+                // Log API validation failures for security monitoring
+                Log::warning('Public API Validation Failure', [
+                    'ip' => $request->ip(),
+                    'url' => $request->fullUrl(),
+                    'errors' => $e->errors(),
+                    'user_agent' => $request->userAgent()
+                ]);
+
                 return response()->json([
                     'success' => false,
                     'message' => 'Validation Error',

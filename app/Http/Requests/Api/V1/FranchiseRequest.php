@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Api\V1;
 
 use Illuminate\Foundation\Http\FormRequest;
+use App\Rules\ReCaptcha;
 
 class FranchiseRequest extends FormRequest
 {
@@ -21,6 +22,7 @@ class FranchiseRequest extends FormRequest
             'state' => 'required|string|max:100',
             'investment_budget' => 'nullable|numeric',
             'additional_info' => 'nullable|string',
+            'recaptcha_token' => [env('RECAPTCHA_SECRET_KEY') ? 'required' : 'nullable', new ReCaptcha],
         ];
     }
 }
