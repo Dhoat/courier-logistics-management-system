@@ -31,8 +31,8 @@ class CareerService
             ]);
         }
 
-        // Store the resume securely in the local public disk
-        $path = $resume->store('resumes', 'public');
+        // Store the resume securely in the local private disk
+        $path = $resume->store('resumes', 'local');
 
         return CareerApplication::create([
             'first_name' => $data['first_name'],

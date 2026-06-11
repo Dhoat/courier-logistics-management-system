@@ -55,11 +55,12 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $exceptions->render(function (\Throwable $e, Request $request) {
             if ($request->is('api/*')) {
+                $statusCode = $e instanceof \Symfony\Component\HttpKernel\Exception\HttpExceptionInterface ? $e->getStatusCode() : 500;
                 return response()->json([
                     'success' => false,
-                    'message' => config('app.debug') ? $e->getMessage() : 'Server Error',
+                    'message' => ($statusCode === 500 && !config('app.debug')) ? 'Server Error' : $e->getMessage(),
                     'data' => null
-                ], 500);
+                ], $statusCode);
             }
         });
     })->create();

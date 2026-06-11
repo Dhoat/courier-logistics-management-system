@@ -51,7 +51,7 @@ class BenchmarkTracking extends Command
         // Enable DB query log for the first request to inspect query counts
         DB::enableQueryLog();
         
-        $request = Request::create("/api/v1/tracking/{$awb}", 'GET');
+        $request = Request::create("/api/v1/tracking/{$awb}", 'GET', [], [], [], ['REMOTE_ADDR' => '127.0.0.1']);
         $response = $kernel->handle($request);
         
         if ($response->getStatusCode() !== 200) {
@@ -62,11 +62,20 @@ class BenchmarkTracking extends Command
         
         $queries = DB::getQueryLog();
         $queriesCountPerRequest = count($queries);
+        
+        $this->newLine();
+        $this->info("=== Query Log for Single Request ===");
+        foreach ($queries as $idx => $query) {
+            $this->line(($idx + 1) . ". SQL: " . $query['query'] . " [" . implode(',', $query['bindings']) . "]");
+        }
+        $this->info("====================================");
+        
         DB::disableQueryLog();
         
         // Run the remaining requests
         for ($i = 1; $i < $requestsCount; $i++) {
-            $request = Request::create("/api/v1/tracking/{$awb}", 'GET');
+            $ipSuffix = ($i % 254) + 2;
+            $request = Request::create("/api/v1/tracking/{$awb}", 'GET', [], [], [], ['REMOTE_ADDR' => "127.0.0.{$ipSuffix}"]);
             $response = $kernel->handle($request);
             
             if ($response->getStatusCode() !== 200) {
