@@ -21,11 +21,31 @@ class TrackingHistoryResource extends Resource
         return $form
             ->schema([
                 Forms\Components\Select::make('shipment_id')
+                    ->placeholder('Search shipment (AWB)...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['awb_number'])
+                    ->optionsLimit(20)
+                    
+                    ->placeholder('Search shipment (AWB)...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['awb_number'])
+                    ->optionsLimit(20)
+                    
                     ->relationship('shipment', 'awb_number')
                     ->required()
                     ->searchable(),
                 Forms\Components\Select::make('status_id')
-                    ->relationship('status', 'name')
+                    ->placeholder('Select status...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name'])
+                    ->optionsLimit(20)
+                    ->preload()
+                    ->placeholder('Select status...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name'])
+                    ->optionsLimit(20)
+                    ->preload()
+                    ->relationship('status', 'name', fn ($query) => $query->where('type', 'SHIPMENT_STATUS'))
                     ->required()
                     ->searchable(),
                 Forms\Components\TextInput::make('location')

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Proof of Delivery - {{ $shipment->awb_number }}</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; color: #333; line-height: 1.5; margin: 0; padding: 20px; }
+        .header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
+        .header h1 { margin: 0; font-size: 24px; text-transform: uppercase; }
+        .details-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .details-table th, .details-table td { padding: 8px; border: 1px solid #ccc; text-align: left; vertical-align: top; }
+        .details-table th { background-color: #f9f9f9; width: 30%; font-weight: bold; }
+        .section-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        .proof-box { border: 1px solid #ccc; padding: 10px; margin-bottom: 20px; text-align: center; min-height: 150px; }
+        .proof-box img { max-width: 100%; max-height: 150px; object-fit: contain; }
+        .footer { font-size: 10px; text-align: center; color: #777; border-top: 1px solid #ccc; padding-top: 10px; position: fixed; bottom: 0; width: 100%; }
+        .timestamp { font-weight: bold; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Proof of Delivery (POD)</h1>
+        <p>AWB Number: <strong>{{ $shipment->awb_number }}</strong></p>
+    </div>
+
+    <div class="section-title">Delivery Information</div>
+    <table class="details-table">
+        <tr>
+            <th>Delivery Status</th>
+            <td><strong>DELIVERED</strong></td>
+        </tr>
+        <tr>
+            <th>Delivery Timestamp</th>
+            <td class="timestamp">{{ $shipment->delivered_at ? $shipment->delivered_at->format('d M Y H:i:s') : 'N/A' }}</td>
+        </tr>
+        <tr>
+            <th>Proof Type</th>
+            <td>{{ $shipment->delivery_proof_type ?? 'Unknown' }}</td>
+        </tr>
+        <tr>
+            <th>GPS Coordinates</th>
+            <td>
+                @if($shipment->delivery_latitude && $shipment->delivery_longitude)
+                    {{ $shipment->delivery_latitude }}, {{ $shipment->delivery_longitude }}
+                    @if($shipment->gps_accuracy)
+                        (Accuracy: {{ $shipment->gps_accuracy }}m)
+                    @endif
+                @else
+                    Not captured
+                @endif
+            </td>
+        </tr>
+    </table>
+
+    <div class="section-title">Party Details</div>
+    <table class="details-table">
+        <tr>
+            <th>Sender</th>
+            <td>
+                <strong>{{ $shipment->sender->name ?? 'N/A' }}</strong><br>
+                {{ $shipment->sender->phone ?? '' }}<br>
+                {{ $shipment->sender->address ?? '' }}
+            </td>
+        </tr>
+        <tr>
+            <th>Receiver (Intended)</th>
+            <td>
+                <strong>{{ $shipment->receiver_name }}</strong><br>
+                {{ $shipment->receiver_phone }}<br>
+                {{ $shipment->receiver_address }}
+            </td>
+        </tr>
+    </table>
+
+    @if(in_array($shipment->delivery_proof_type, ['SIGNATURE', 'OTP_SIGNATURE', 'MANUAL_OVERRIDE']) && $shipment->signature_path)
+    <div class="section-title">Receiver Signature</div>
+    <div class="proof-box">
+        @php
+            // For dompdf we typically need local absolute paths or base64
+            $sigPath = storage_path('app/public/' . $shipment->signature_path);
+            $sigBase64 = '';
+            if (file_exists($sigPath)) {
+                $type = pathinfo($sigPath, PATHINFO_EXTENSION);
+                $data = file_get_contents($sigPath);
+                $sigBase64 = 'data:image/' . $type . ';base64,' . base64_encode($data);
+            }
+        @endphp
+        @if($sigBase64)
+            <img src="{{ $sigBase64 }}" alt="Signature">
+        @else
+            Signature image not available or missing.
+        @endif
+    </div>
+    @endif
+
+    @if($shipment->photo_path)
+    <div class="section-title">Delivery Photo</div>
+    <div class="proof-box">
+        @php
+            $photoPath = storage_path('app/public/' . $shipment->photo_path);
+            $photoBase64 = '';
+            if (file_exists($photoPath)) {
+                $type = pathinfo($photoPath, PATHINFO_EXTENSION);
+                $data = file_get_contents($photoPath);
+                $photoBase64 = 'data:image/' . $type . ';base64,' . base64_encode($data);
+            }
+        @endphp
+        @if($photoBase64)
+            <img src="{{ $photoBase64 }}" alt="Delivery Photo">
+        @else
+            Photo image not available or missing.
+        @endif
+    </div>
+    @endif
+
+    <div class="footer">
+        Generated on {{ now()->format('d M Y H:i:s') }} | Document generated by Courier System
+    </div>
+
+</body>
+</html>

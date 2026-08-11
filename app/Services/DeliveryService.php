@@ -35,12 +35,14 @@ class DeliveryService
             
             $shipment = $this->shipmentRepository->findOrFail($shipmentId);
             
+            $driverName = \App\Models\User::find($staffId)?->name ?? 'Unknown';
+            
             // 2. Log the assignment via TrackingHistory
             $this->trackingService->addTrackingUpdate(
                 $shipmentId,
                 $shipment->status_id,
                 null,
-                "Shipment assigned to delivery staff ID: {$staffId}",
+                "Assigned to driver: {$driverName}",
                 $staffId
             );
 

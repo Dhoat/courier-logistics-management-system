@@ -1,0 +1,1431 @@
+{
+    "models": {
+        "App\\Models\\ActivityLog": {
+            "table": "activity_logs",
+            "methods": [
+                "casts",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId"
+            ]
+        },
+        "App\\Models\\AuditLog": {
+            "table": "audit_logs",
+            "methods": [
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId"
+            ]
+        },
+        "App\\Models\\Bag": {
+            "table": "bags",
+            "methods": [
+                "casts",
+                "sourceHub",
+                "destinationHub",
+                "source",
+                "destination",
+                "createdBy",
+                "status",
+                "bagShipments",
+                "forceDelete",
+                "forceDestroy",
+                "performDeleteOnModel",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "bootSoftDeletes",
+                "initializeSoftDeletes",
+                "forceDeleteQuietly",
+                "runSoftDelete",
+                "restore",
+                "restoreQuietly",
+                "trashed",
+                "softDeleted",
+                "restoring",
+                "restored",
+                "forceDeleting",
+                "forceDeleted",
+                "isForceDeleting",
+                "getDeletedAtColumn",
+                "getQualifiedDeletedAtColumn",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute"
+            ]
+        },
+        "App\\Models\\BagShipment": {
+            "table": "bag_shipments",
+            "methods": [
+                "bag",
+                "shipment",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId"
+            ]
+        },
+        "App\\Models\\Branch": {
+            "table": "branches",
+            "methods": [
+                "city",
+                "status",
+                "users",
+                "originShipments",
+                "destinationShipments",
+                "forceDelete",
+                "forceDestroy",
+                "performDeleteOnModel",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "bootSoftDeletes",
+                "initializeSoftDeletes",
+                "forceDeleteQuietly",
+                "runSoftDelete",
+                "restore",
+                "restoreQuietly",
+                "trashed",
+                "softDeleted",
+                "restoring",
+                "restored",
+                "forceDeleting",
+                "forceDeleted",
+                "isForceDeleting",
+                "getDeletedAtColumn",
+                "getQualifiedDeletedAtColumn",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute"
+            ]
+        },
+        "App\\Models\\CareerApplication": {
+            "table": "career_applications",
+            "methods": [
+                "forceDelete",
+                "forceDestroy",
+                "performDeleteOnModel",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "bootSoftDeletes",
+                "initializeSoftDeletes",
+                "forceDeleteQuietly",
+                "runSoftDelete",
+                "restore",
+                "restoreQuietly",
+                "trashed",
+                "softDeleted",
+                "restoring",
+                "restored",
+                "forceDeleting",
+                "forceDeleted",
+                "isForceDeleting",
+                "getDeletedAtColumn",
+                "getQualifiedDeletedAtColumn"
+            ]
+        },
+        "App\\Models\\City": {
+            "table": "cities",
+            "methods": [
+                "zone",
+                "branches",
+                "hubs",
+                "forceDelete",
+                "forceDestroy",
+                "performDeleteOnModel",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "bootSoftDeletes",
+                "initializeSoftDeletes",
+                "forceDeleteQuietly",
+                "runSoftDelete",
+                "restore",
+                "restoreQuietly",
+                "trashed",
+                "softDeleted",
+                "restoring",
+                "restored",
+                "forceDeleting",
+                "forceDeleted",
+                "isForceDeleting",
+                "getDeletedAtColumn",
+                "getQualifiedDeletedAtColumn",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute"
+            ]
+        },
+        "App\\Models\\CodSettlement": {
+            "table": "cod_settlements",
+            "methods": [
+                "casts",
+                "customer",
+                "items",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute"
+            ]
+        },
+        "App\\Models\\CodSettlementItem": {
+            "table": "cod_settlement_items",
+            "methods": [
+                "casts",
+                "settlement",
+                "shipment",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute"
+            ]
+        },
+        "App\\Models\\ContactMessage": {
+            "table": "contact_messages",
+            "methods": [
+                "forceDelete",
+                "forceDestroy",
+                "performDeleteOnModel",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "bootSoftDeletes",
+                "initializeSoftDeletes",
+                "forceDeleteQuietly",
+                "runSoftDelete",
+                "restore",
+                "restoreQuietly",
+                "trashed",
+                "softDeleted",
+                "restoring",
+                "restored",
+                "forceDeleting",
+                "forceDeleted",
+                "isForceDeleting",
+                "getDeletedAtColumn",
+                "getQualifiedDeletedAtColumn"
+            ]
+        },
+        "App\\Models\\Customer": {
+            "table": "customers",
+            "methods": [
+                "boot",
+                "wallet",
+                "payments",
+                "referralsMade",
+                "referredBy",
+                "casts",
+                "shipments",
+                "invoices",
+                "forceDelete",
+                "forceDestroy",
+                "performDeleteOnModel",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "getEmailForPasswordReset",
+                "sendPasswordResetNotification",
+                "tokens",
+                "tokenCan",
+                "tokenCant",
+                "createToken",
+                "generateTokenString",
+                "currentAccessToken",
+                "withAccessToken",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "bootSoftDeletes",
+                "initializeSoftDeletes",
+                "forceDeleteQuietly",
+                "runSoftDelete",
+                "restore",
+                "restoreQuietly",
+                "trashed",
+                "softDeleted",
+                "restoring",
+                "restored",
+                "forceDeleting",
+                "forceDeleted",
+                "isForceDeleting",
+                "getDeletedAtColumn",
+                "getQualifiedDeletedAtColumn",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute",
+                "notifications",
+                "readNotifications",
+                "unreadNotifications",
+                "notify",
+                "notifyNow",
+                "routeNotificationFor"
+            ]
+        },
+        "App\\Models\\CustomerLedger": {
+            "table": "customer_ledgers",
+            "methods": [
+                "casts",
+                "customer",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute"
+            ]
+        },
+        "App\\Models\\DeliveryPod": {
+            "table": "delivery_pods",
+            "methods": [
+                "shipment",
+                "deliveredBy",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId"
+            ]
+        },
+        "App\\Models\\DeliveryRunSheet": {
+            "table": "delivery_run_sheets",
+            "methods": [
+                "driver",
+                "branch",
+                "shipments",
+                "forceDelete",
+                "forceDestroy",
+                "performDeleteOnModel",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "bootSoftDeletes",
+                "initializeSoftDeletes",
+                "forceDeleteQuietly",
+                "runSoftDelete",
+                "restore",
+                "restoreQuietly",
+                "trashed",
+                "softDeleted",
+                "restoring",
+                "restored",
+                "forceDeleting",
+                "forceDeleted",
+                "isForceDeleting",
+                "getDeletedAtColumn",
+                "getQualifiedDeletedAtColumn"
+            ]
+        },
+        "App\\Models\\DriverAssignment": {
+            "table": "driver_assignments",
+            "methods": [
+                "driver",
+                "assignable",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId"
+            ]
+        },
+        "App\\Models\\FranchiseApplication": {
+            "table": "franchise_applications",
+            "methods": [
+                "forceDelete",
+                "forceDestroy",
+                "performDeleteOnModel",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "bootSoftDeletes",
+                "initializeSoftDeletes",
+                "forceDeleteQuietly",
+                "runSoftDelete",
+                "restore",
+                "restoreQuietly",
+                "trashed",
+                "softDeleted",
+                "restoring",
+                "restored",
+                "forceDeleting",
+                "forceDeleted",
+                "isForceDeleting",
+                "getDeletedAtColumn",
+                "getQualifiedDeletedAtColumn"
+            ]
+        },
+        "App\\Models\\Hub": {
+            "table": "hubs",
+            "methods": [
+                "city",
+                "status",
+                "users",
+                "originShipments",
+                "destinationShipments",
+                "sourceBags",
+                "destinationBags",
+                "forceDelete",
+                "forceDestroy",
+                "performDeleteOnModel",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "bootSoftDeletes",
+                "initializeSoftDeletes",
+                "forceDeleteQuietly",
+                "runSoftDelete",
+                "restore",
+                "restoreQuietly",
+                "trashed",
+                "softDeleted",
+                "restoring",
+                "restored",
+                "forceDeleting",
+                "forceDeleted",
+                "isForceDeleting",
+                "getDeletedAtColumn",
+                "getQualifiedDeletedAtColumn",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute"
+            ]
+        },
+        "App\\Models\\Invoice": {
+            "table": "invoices",
+            "methods": [
+                "casts",
+                "customer",
+                "status",
+                "items",
+                "payments",
+                "canceller",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute"
+            ]
+        },
+        "App\\Models\\InvoiceItem": {
+            "table": "invoice_items",
+            "methods": [
+                "casts",
+                "invoice",
+                "shipment",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute"
+            ]
+        },
+        "App\\Models\\LkpNdrReason": {
+            "table": "lkp_ndr_reasons",
+            "methods": [
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId"
+            ]
+        },
+        "App\\Models\\LkpParcelType": {
+            "table": "lkp_parcel_types",
+            "methods": [
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute"
+            ]
+        },
+        "App\\Models\\LkpServiceType": {
+            "table": "lkp_service_types",
+            "methods": [
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId"
+            ]
+        },
+        "App\\Models\\LkpStatus": {
+            "table": "lkp_statuses",
+            "methods": [
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute"
+            ]
+        },
+        "App\\Models\\Manifest": {
+            "table": "manifests",
+            "methods": [
+                "status",
+                "createdBy",
+                "manifestShipments",
+                "source",
+                "destination",
+                "forceDelete",
+                "forceDestroy",
+                "performDeleteOnModel",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "bootSoftDeletes",
+                "initializeSoftDeletes",
+                "forceDeleteQuietly",
+                "runSoftDelete",
+                "restore",
+                "restoreQuietly",
+                "trashed",
+                "softDeleted",
+                "restoring",
+                "restored",
+                "forceDeleting",
+                "forceDeleted",
+                "isForceDeleting",
+                "getDeletedAtColumn",
+                "getQualifiedDeletedAtColumn",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute"
+            ]
+        },
+        "App\\Models\\ManifestShipment": {
+            "table": "manifest_shipments",
+            "methods": [
+                "manifest",
+                "shipment",
+                "status",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId"
+            ]
+        },
+        "App\\Models\\Ndr": {
+            "table": "ndrs",
+            "methods": [
+                "shipment",
+                "deliveryRunSheet",
+                "driver",
+                "reason",
+                "resolvedBy",
+                "overrideBy",
+                "convertedToRtoBy",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId"
+            ]
+        },
+        "App\\Models\\NumberSequence": {
+            "table": "number_sequences",
+            "methods": [
+                "casts",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId"
+            ]
+        },
+        "App\\Models\\Payment": {
+            "table": "payments",
+            "methods": [
+                "casts",
+                "invoice",
+                "customer",
+                "payable",
+                "creator",
+                "reverser",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute"
+            ]
+        },
+        "App\\Models\\PickupRequest": {
+            "table": "pickup_requests",
+            "methods": [
+                "shipment",
+                "assignments",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId"
+            ]
+        },
+        "App\\Models\\RateCard": {
+            "table": "rate_cards",
+            "methods": [
+                "casts",
+                "getActivitylogOptions",
+                "customer",
+                "serviceType",
+                "originZone",
+                "destinationZone",
+                "surcharges",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "bootLogsActivity",
+                "addLogChange",
+                "isLogEmpty",
+                "disableLogging",
+                "enableLogging",
+                "activities",
+                "getDescriptionForEvent",
+                "getLogNameToUse",
+                "eventsToBeRecorded",
+                "shouldLogEvent",
+                "isRestoring",
+                "attributesToBeLogged",
+                "shouldLogUnguarded",
+                "attributeValuesToBeLogged",
+                "logChanges",
+                "getRelatedModelAttributeValue",
+                "getRelatedModelRelationName",
+                "getModelAttributeJsonValue"
+            ]
+        },
+        "App\\Models\\RateCardSurcharge": {
+            "table": "rate_card_surcharges",
+            "methods": [
+                "getActivitylogOptions",
+                "rateCard",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "bootLogsActivity",
+                "addLogChange",
+                "isLogEmpty",
+                "disableLogging",
+                "enableLogging",
+                "activities",
+                "getDescriptionForEvent",
+                "getLogNameToUse",
+                "eventsToBeRecorded",
+                "shouldLogEvent",
+                "isRestoring",
+                "attributesToBeLogged",
+                "shouldLogUnguarded",
+                "attributeValuesToBeLogged",
+                "logChanges",
+                "getRelatedModelAttributeValue",
+                "getRelatedModelRelationName",
+                "getModelAttributeJsonValue"
+            ]
+        },
+        "App\\Models\\Referral": {
+            "table": "referrals",
+            "methods": [
+                "casts",
+                "referrer",
+                "referred",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId"
+            ]
+        },
+        "App\\Models\\Refund": {
+            "table": "refunds",
+            "methods": [
+                "casts",
+                "payment",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId"
+            ]
+        },
+        "App\\Models\\Shipment": {
+            "table": "shipments",
+            "methods": [
+                "casts",
+                "sender",
+                "originBranch",
+                "destinationBranch",
+                "originHub",
+                "destinationHub",
+                "parcelType",
+                "status",
+                "assignedDriver",
+                "trackingHistories",
+                "scans",
+                "deliveryPod",
+                "manifestShipments",
+                "bagShipments",
+                "invoiceItems",
+                "deliveryRunSheets",
+                "ndrs",
+                "parentShipment",
+                "rtoShipments",
+                "forceDelete",
+                "forceDestroy",
+                "performDeleteOnModel",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "bootSoftDeletes",
+                "initializeSoftDeletes",
+                "forceDeleteQuietly",
+                "runSoftDelete",
+                "restore",
+                "restoreQuietly",
+                "trashed",
+                "softDeleted",
+                "restoring",
+                "restored",
+                "forceDeleting",
+                "forceDeleted",
+                "isForceDeleting",
+                "getDeletedAtColumn",
+                "getQualifiedDeletedAtColumn",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute"
+            ]
+        },
+        "App\\Models\\ShipmentScan": {
+            "table": "shipment_scans",
+            "methods": [
+                "shipment",
+                "bag",
+                "scannedBy",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId"
+            ]
+        },
+        "App\\Models\\SystemSetting": {
+            "table": "system_settings",
+            "methods": [
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId"
+            ]
+        },
+        "App\\Models\\TrackingHistory": {
+            "table": "tracking_histories",
+            "methods": [
+                "shipment",
+                "status",
+                "updatedBy",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute"
+            ]
+        },
+        "App\\Models\\User": {
+            "table": "users",
+            "methods": [
+                "casts",
+                "branch",
+                "hub",
+                "updatedTrackingHistories",
+                "shipmentScans",
+                "createdManifests",
+                "deliveredPods",
+                "forceDelete",
+                "forceDestroy",
+                "performDeleteOnModel",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "tokens",
+                "tokenCan",
+                "tokenCant",
+                "createToken",
+                "generateTokenString",
+                "currentAccessToken",
+                "withAccessToken",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "notifications",
+                "readNotifications",
+                "unreadNotifications",
+                "notify",
+                "notifyNow",
+                "routeNotificationFor",
+                "bootSoftDeletes",
+                "initializeSoftDeletes",
+                "forceDeleteQuietly",
+                "runSoftDelete",
+                "restore",
+                "restoreQuietly",
+                "trashed",
+                "softDeleted",
+                "restoring",
+                "restored",
+                "forceDeleting",
+                "forceDeleted",
+                "isForceDeleting",
+                "getDeletedAtColumn",
+                "getQualifiedDeletedAtColumn",
+                "bootHasRoles",
+                "getRoleClass",
+                "roles",
+                "scopeRole",
+                "scopeWithoutRole",
+                "teams",
+                "scopeTeam",
+                "scopeWithoutTeam",
+                "collectRoles",
+                "assignRole",
+                "removeRole",
+                "syncRoles",
+                "hasRole",
+                "hasAnyRole",
+                "hasAllRoles",
+                "hasExactRoles",
+                "getDirectPermissions",
+                "getRoleNames",
+                "getStoredRole",
+                "convertPipeToArray",
+                "bootHasPermissions",
+                "getPermissionClass",
+                "getWildcardClass",
+                "permissions",
+                "scopePermission",
+                "scopeWithoutPermission",
+                "convertToPermissionModels",
+                "filterPermission",
+                "hasPermissionTo",
+                "hasWildcardPermission",
+                "checkPermissionTo",
+                "hasAnyPermission",
+                "hasAllPermissions",
+                "hasPermissionViaRole",
+                "hasDirectPermission",
+                "getPermissionsViaRoles",
+                "getAllPermissions",
+                "collectPermissions",
+                "givePermissionTo",
+                "forgetWildcardPermissionIndex",
+                "syncPermissions",
+                "revokePermissionTo",
+                "getPermissionNames",
+                "getStoredPermission",
+                "ensureModelSharesGuard",
+                "getGuardNames",
+                "getDefaultGuardName",
+                "forgetCachedPermissions",
+                "hasAllDirectPermissions",
+                "hasAnyDirectPermission",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute"
+            ]
+        },
+        "App\\Models\\Wallet": {
+            "table": "wallets",
+            "methods": [
+                "casts",
+                "customer",
+                "transactions",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId"
+            ]
+        },
+        "App\\Models\\WalletTransaction": {
+            "table": "wallet_transactions",
+            "methods": [
+                "casts",
+                "wallet",
+                "reference",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId"
+            ]
+        },
+        "App\\Models\\Zone": {
+            "table": "zones",
+            "methods": [
+                "cities",
+                "rateCards",
+                "forceDelete",
+                "forceDestroy",
+                "performDeleteOnModel",
+                "getKeyType",
+                "getIncrementing",
+                "resolveRouteBindingQuery",
+                "newUniqueId",
+                "uniqueIds",
+                "isValidUniqueId",
+                "initializeHasUniqueStringIds",
+                "handleInvalidUniqueId",
+                "bootSoftDeletes",
+                "initializeSoftDeletes",
+                "forceDeleteQuietly",
+                "runSoftDelete",
+                "restore",
+                "restoreQuietly",
+                "trashed",
+                "softDeleted",
+                "restoring",
+                "restored",
+                "forceDeleting",
+                "forceDeleted",
+                "isForceDeleting",
+                "getDeletedAtColumn",
+                "getQualifiedDeletedAtColumn",
+                "factory",
+                "newFactory",
+                "getUseFactoryAttribute"
+            ]
+        }
+    },
+    "services": {
+        "App\\Services\\AWBService": {
+            "methods": [
+                "generateAwbNumber"
+            ]
+        },
+        "App\\Services\\AuditService": {
+            "methods": [
+                "log"
+            ]
+        },
+        "App\\Services\\BagService": {
+            "methods": [
+                "__construct",
+                "recalculateMetrics",
+                "createBag",
+                "addShipmentsToBag",
+                "removeShipmentsFromBag",
+                "sealBag",
+                "dispatchBag",
+                "receiveBag",
+                "cancelBag"
+            ]
+        },
+        "App\\Services\\BillingService": {
+            "methods": [
+                "generateInvoice",
+                "generateInvoiceForPeriod",
+                "generateInvoiceNumber",
+                "addLedgerEntry",
+                "calculateOutstanding",
+                "calculateCreditLimit",
+                "updateInvoiceStatus",
+                "generateInvoicePdf",
+                "cancelInvoice"
+            ]
+        },
+        "App\\Services\\CareerService": {
+            "methods": [
+                "__construct",
+                "storeApplication"
+            ]
+        },
+        "App\\Services\\CodSettlementService": {
+            "methods": [
+                "__construct",
+                "generateSettlement",
+                "markSettled"
+            ]
+        },
+        "App\\Services\\ContactService": {
+            "methods": [
+                "storeMessage"
+            ]
+        },
+        "App\\Services\\CustomerService": {
+            "methods": [
+                "__construct",
+                "createCustomer",
+                "updateCustomer",
+                "getCustomerById"
+            ]
+        },
+        "App\\Services\\DeliveryService": {
+            "methods": [
+                "__construct",
+                "assignDeliveryStaff",
+                "markOutForDelivery",
+                "completeDelivery",
+                "handleDeliveryException"
+            ]
+        },
+        "App\\Services\\DrsService": {
+            "methods": [
+                "generateDrsNumber",
+                "createDrs",
+                "recalculateMetrics",
+                "assignShipments",
+                "dispatchDrs",
+                "closeDrs"
+            ]
+        },
+        "App\\Services\\FranchiseService": {
+            "methods": [
+                "storeApplication"
+            ]
+        },
+        "App\\Services\\InvoiceService": {
+            "methods": [
+                "__construct",
+                "generateInvoice",
+                "calculateCharges"
+            ]
+        },
+        "App\\Services\\LabelGenerationService": {
+            "methods": [
+                "generateLabel",
+                "generateBulkLabels"
+            ]
+        },
+        "App\\Services\\ManifestService": {
+            "methods": [
+                "__construct",
+                "recalculateMetrics",
+                "createManifest",
+                "addShipmentsToManifest",
+                "removeShipmentsFromManifest",
+                "sealManifest",
+                "dispatchManifest",
+                "receiveManifest",
+                "cancelManifest"
+            ]
+        },
+        "App\\Services\\NdrService": {
+            "methods": [
+                "__construct",
+                "logNdr",
+                "resolveNdr"
+            ]
+        },
+        "App\\Services\\NotificationService": {
+            "methods": [
+                "sendEmail",
+                "sendSms",
+                "sendWhatsApp",
+                "handleStatusEvent"
+            ]
+        },
+        "App\\Services\\NullScanner": {
+            "methods": [
+                "scan"
+            ]
+        },
+        "App\\Services\\OnDemandService": {
+            "methods": [
+                "assignDriver",
+                "processDelivery"
+            ]
+        },
+        "App\\Services\\OwnershipService": {
+            "methods": [
+                "ownsShipment"
+            ]
+        },
+        "App\\Services\\PaymentService": {
+            "methods": [
+                "__construct",
+                "recordPayment",
+                "reversePayment",
+                "createPayment",
+                "authorizePayment",
+                "markAsPaid"
+            ]
+        },
+        "App\\Services\\PickupService": {
+            "methods": [
+                "createPickupRequest",
+                "completePickup"
+            ]
+        },
+        "App\\Services\\PodService": {
+            "methods": [
+                "__construct",
+                "generateOtp",
+                "verifyOtp",
+                "completeDelivery",
+                "generatePodPdf"
+            ]
+        },
+        "App\\Services\\RateCardService": {
+            "methods": [
+                "getVolumetricDivisor",
+                "getBaseCurrency",
+                "calculateVolumetricWeight",
+                "fetchApplicableRateCard",
+                "calculateTotalCharges"
+            ]
+        },
+        "App\\Services\\ReferralService": {
+            "methods": [
+                "__construct",
+                "registerReferral",
+                "processRewardOnFinancialSettlement",
+                "expireOldReferrals"
+            ]
+        },
+        "App\\Services\\RefundService": {
+            "methods": [
+                "__construct",
+                "processRefund"
+            ]
+        },
+        "App\\Services\\RtoChargeEngine": {
+            "methods": [
+                "calculate"
+            ]
+        },
+        "App\\Services\\RtoService": {
+            "methods": [
+                "__construct",
+                "createReverseShipment"
+            ]
+        },
+        "App\\Services\\ScanService": {
+            "methods": [
+                "__construct",
+                "performOutScan",
+                "performInScan",
+                "scanShipment",
+                "scanBag",
+                "scanManifest"
+            ]
+        },
+        "App\\Services\\ShipmentService": {
+            "methods": [
+                "__construct",
+                "createShipment",
+                "getShipmentDetails"
+            ]
+        },
+        "App\\Services\\SystemSettingService": {
+            "methods": [
+                "__construct",
+                "getSetting",
+                "updateSetting",
+                "getSettingsByGroup"
+            ]
+        },
+        "App\\Services\\TrackingPublicService": {
+            "methods": [
+                "trackShipment"
+            ]
+        },
+        "App\\Services\\TrackingService": {
+            "methods": [
+                "__construct",
+                "addTrackingUpdate",
+                "getShipmentHistory"
+            ]
+        },
+        "App\\Services\\WalletService": {
+            "methods": [
+                "credit",
+                "debit",
+                "freeze",
+                "unfreeze"
+            ]
+        }
+    },
+    "transactions": {
+        "C:\\laragon\\www\\Courier\\app\\Services\\AWBService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\BagService.php": 7,
+        "C:\\laragon\\www\\Courier\\app\\Services\\BillingService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\CodSettlementService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\CustomerService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\DeliveryService.php": 4,
+        "C:\\laragon\\www\\Courier\\app\\Services\\DrsService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\InvoiceService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\ManifestService.php": 7,
+        "C:\\laragon\\www\\Courier\\app\\Services\\NdrService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\PaymentService.php": 5,
+        "C:\\laragon\\www\\Courier\\app\\Services\\PickupService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\PodService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\ReferralService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\RefundService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\RtoService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\ScanService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\ShipmentService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\SystemSettingService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\TrackingService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\WalletService.php": 4
+    },
+    "lock_for_update": {
+        "C:\\laragon\\www\\Courier\\app\\Services\\AWBService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\BagService.php": 9,
+        "C:\\laragon\\www\\Courier\\app\\Services\\ManifestService.php": 9,
+        "C:\\laragon\\www\\Courier\\app\\Services\\PaymentService.php": 5,
+        "C:\\laragon\\www\\Courier\\app\\Services\\PodService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\ReferralService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\RefundService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\RtoService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\ScanService.php": 3,
+        "C:\\laragon\\www\\Courier\\app\\Services\\WalletService.php": 4
+    },
+    "creates": {
+        "C:\\laragon\\www\\Courier\\app\\Services\\BagService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\BillingService.php": 3,
+        "C:\\laragon\\www\\Courier\\app\\Services\\CareerService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\CodSettlementService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\ContactService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\CustomerService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\DeliveryService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\DrsService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\FranchiseService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\InvoiceService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\ManifestService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\NdrService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\PaymentService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\PickupService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\ReferralService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\RefundService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\RtoService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\ScanService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\ShipmentService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\SystemSettingService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\TrackingService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\WalletService.php": 4
+    },
+    "updates": {
+        "C:\\laragon\\www\\Courier\\app\\Services\\BagService.php": 7,
+        "C:\\laragon\\www\\Courier\\app\\Services\\BillingService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\CodSettlementService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\CustomerService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\DeliveryService.php": 4,
+        "C:\\laragon\\www\\Courier\\app\\Services\\DrsService.php": 4,
+        "C:\\laragon\\www\\Courier\\app\\Services\\ManifestService.php": 7,
+        "C:\\laragon\\www\\Courier\\app\\Services\\NdrService.php": 4,
+        "C:\\laragon\\www\\Courier\\app\\Services\\PaymentService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\PickupService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\PodService.php": 4,
+        "C:\\laragon\\www\\Courier\\app\\Services\\ReferralService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\RtoService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\SystemSettingService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\TrackingService.php": 1
+    },
+    "deletes": {
+        "C:\\laragon\\www\\Courier\\app\\Services\\BagService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\ManifestService.php": 1
+    },
+    "idempotency": {
+        "C:\\laragon\\www\\Courier\\app\\Services\\AuditService.php": 1,
+        "C:\\laragon\\www\\Courier\\app\\Services\\PaymentService.php": 2,
+        "C:\\laragon\\www\\Courier\\app\\Services\\ScanService.php": 6,
+        "C:\\laragon\\www\\Courier\\app\\Services\\WalletService.php": 9
+    }
+}

@@ -21,14 +21,20 @@ class ManifestTest extends TestCase
 
     public function test_can_add_shipments_to_manifest_and_prevent_duplicates()
     {
-        $status = LkpStatus::where('code', 'IN_TRANSIT')->first();
-        $manifest = Manifest::factory()->create();
-        $shipment = Shipment::factory()->create();
+        $draftStatus = LkpStatus::where('code', 'DRAFT')->where('type', 'MANIFEST_STATUS')->first();
+        $bookedStatus = LkpStatus::where('code', 'BOOKED')->where('type', 'SHIPMENT_STATUS')->first();
+        
+        $manifest = Manifest::factory()->create([
+            'status_id' => $draftStatus->id
+        ]);
+        $shipment = Shipment::factory()->create([
+            'status_id' => $bookedStatus->id
+        ]);
 
         $service = app(ManifestService::class);
         
-        // Add first time
-        $service->addShipmentsToManifest($manifest->id, [$shipment->id], $status->id);
+        // Add first time (signature changed, no longer takes status_id)
+        $service->addShipmentsToManifest($manifest->id, [$shipment->id]);
         
         $this->assertDatabaseHas('manifest_shipments', [
             'manifest_id' => $manifest->id,
@@ -37,6 +43,6 @@ class ManifestTest extends TestCase
 
         // Attempt duplicate addition
         $this->expectException(\Exception::class);
-        $service->addShipmentsToManifest($manifest->id, [$shipment->id], $status->id);
+        $service->addShipmentsToManifest($manifest->id, [$shipment->id]);
     }
 }

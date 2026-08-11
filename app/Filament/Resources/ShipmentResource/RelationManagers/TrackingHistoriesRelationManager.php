@@ -15,7 +15,17 @@ class TrackingHistoriesRelationManager extends RelationManager
         return $form
             ->schema([
                 Forms\Components\Select::make('status_id')
-                    ->relationship('status', 'name')
+                    ->placeholder('Select status...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name'])
+                    ->optionsLimit(20)
+                    ->preload()
+                    ->placeholder('Select status...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name'])
+                    ->optionsLimit(20)
+                    ->preload()
+                    ->relationship('status', 'name', fn ($query) => $query->where('type', 'SHIPMENT_STATUS'))
                     ->required()
                     ->searchable(),
                 Forms\Components\TextInput::make('location')

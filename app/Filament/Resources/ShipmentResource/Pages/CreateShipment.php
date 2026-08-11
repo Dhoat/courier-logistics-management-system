@@ -16,8 +16,7 @@ class CreateShipment extends CreateRecord
     {
         $service = app(ShipmentService::class);
         $creatorId = auth()->id();
-        $statusId = $data['status_id'];
         
-        return $service->createShipment($data, $statusId, $creatorId);
+        return $service->createShipment($data, $creatorId);
     }
 }

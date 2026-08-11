@@ -24,6 +24,16 @@ class CityResource extends Resource
         return $form
             ->schema([
                 Forms\Components\Select::make('zone_id')
+                    ->placeholder('Select zone...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name'])
+                    ->optionsLimit(20)
+                    ->preload()
+                    ->placeholder('Select zone...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name'])
+                    ->optionsLimit(20)
+                    ->preload()
                     ->relationship('zone', 'name')
                     ->required(),
                 Forms\Components\TextInput::make('name')

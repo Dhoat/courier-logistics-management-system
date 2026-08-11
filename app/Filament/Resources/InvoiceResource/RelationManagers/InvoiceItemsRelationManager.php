@@ -15,6 +15,16 @@ class InvoiceItemsRelationManager extends RelationManager
         return $form
             ->schema([
                 Forms\Components\Select::make('shipment_id')
+                    ->placeholder('Search shipment (AWB)...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['awb_number'])
+                    ->optionsLimit(20)
+                    
+                    ->placeholder('Search shipment (AWB)...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['awb_number'])
+                    ->optionsLimit(20)
+                    
                     ->relationship('shipment', 'awb_number')
                     ->required()
                     ->searchable(),

@@ -14,13 +14,13 @@ return new class extends Migration
         Schema::create('lkp_statuses', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->string('type', 50)->index()->comment('e.g., SHIPMENT, BRANCH, INVOICE');
-            $table->string('code', 50)->unique();
+            $table->string('code', 50);
             $table->string('name', 100);
             $table->text('description')->nullable();
             $table->timestamps();
             
-            // Indexing for faster lookups based on type and code
-            $table->index(['type', 'code']);
+            // Composite unique constraint
+            $table->unique(['type', 'code']);
         });
     }
 

@@ -32,8 +32,8 @@ class ShipmentTest extends TestCase
         $admin->assignRole('Super Admin');
 
         $customer = Customer::factory()->create();
-        $branch = Branch::factory()->create();
         $hub = Hub::factory()->create();
+        $branch = Branch::factory()->create(['city_id' => $hub->city_id]);
         $parcelType = LkpParcelType::first();
         $status = LkpStatus::first();
 
@@ -55,7 +55,7 @@ class ShipmentTest extends TestCase
 
         // Assuming a livewire/filament creation flow, but simulating the backend service call
         $service = app(\App\Services\ShipmentService::class);
-        $shipment = $service->createShipment($payload, $status->id, $admin->id);
+        $shipment = $service->createShipment($payload, $admin->id);
 
         $this->assertDatabaseHas('shipments', [
             'receiver_name' => 'John Doe',

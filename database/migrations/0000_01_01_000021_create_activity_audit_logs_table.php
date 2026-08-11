@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         // Combined Activity and Audit Logs (using spatie/laravel-activitylog structure as baseline)
-        Schema::create('activity_logs', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+        Schema::create('activity_log', function (Blueprint $table) {
+            $table->id();
             $table->string('log_name')->nullable();
             $table->text('description');
             $table->uuid('subject_id')->nullable();
@@ -21,6 +21,8 @@ return new class extends Migration
             $table->uuid('causer_id')->nullable();
             $table->string('causer_type')->nullable();
             $table->json('properties')->nullable();
+            $table->string('batch_uuid')->nullable();
+            $table->string('event')->nullable();
             $table->string('ip_address', 45)->nullable();
             $table->timestamps();
             
@@ -35,6 +37,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('activity_logs');
+        Schema::dropIfExists('activity_log');
     }
 };

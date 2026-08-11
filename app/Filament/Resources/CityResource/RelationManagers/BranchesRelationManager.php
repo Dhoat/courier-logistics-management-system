@@ -21,7 +21,17 @@ class BranchesRelationManager extends RelationManager
                     ->required()
                     ->maxLength(255),
                 Forms\Components\Select::make('status_id')
-                    ->relationship('status', 'name')
+                    ->placeholder('Select status...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name'])
+                    ->optionsLimit(20)
+                    ->preload()
+                    ->placeholder('Select status...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name'])
+                    ->optionsLimit(20)
+                    ->preload()
+                    ->relationship('status', 'name', fn ($query) => $query->where('type', 'BRANCH_STATUS'))
                     ->required(),
             ]);
     }

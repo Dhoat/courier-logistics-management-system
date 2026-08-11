@@ -20,24 +20,45 @@ class BagResource extends Resource
     public static function form(Form $form): Form
     {
         return $form
+            ->disabled(fn (?Bag $record) => $record && $record->status && $record->status->code !== 'OPEN')
             ->schema([
                 Forms\Components\TextInput::make('bag_number')
                     ->disabled()
                     ->dehydrated(false),
                 Forms\Components\TextInput::make('seal_number')
                     ->maxLength(255),
-                Forms\Components\TextInput::make('weight')
-                    ->numeric(),
-                Forms\Components\Select::make('source_hub_id')
-                    ->relationship('sourceHub', 'name')
-                    ->required()
-                    ->searchable(),
-                Forms\Components\Select::make('destination_hub_id')
-                    ->relationship('destinationHub', 'name')
-                    ->required()
-                    ->searchable(),
+                Forms\Components\MorphToSelect::make('source')
+                    ->types([
+                        Forms\Components\MorphToSelect\Type::make(\App\Models\Branch::class)
+                            ->titleAttribute('name'),
+                        Forms\Components\MorphToSelect\Type::make(\App\Models\Hub::class)
+                            ->titleAttribute('name'),
+                    ])
+                    ->searchable()
+                    ->preload()
+                    ->required(),
+                Forms\Components\MorphToSelect::make('destination')
+                    ->types([
+                        Forms\Components\MorphToSelect\Type::make(\App\Models\Branch::class)
+                            ->titleAttribute('name'),
+                        Forms\Components\MorphToSelect\Type::make(\App\Models\Hub::class)
+                            ->titleAttribute('name'),
+                    ])
+                    ->searchable()
+                    ->preload()
+                    ->required(),
                 Forms\Components\Select::make('status_id')
-                    ->relationship('status', 'name')
+                    ->placeholder('Select status...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name'])
+                    ->optionsLimit(20)
+                    ->preload()
+                    ->placeholder('Select status...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name'])
+                    ->optionsLimit(20)
+                    ->preload()
+                    ->relationship('status', 'name', fn ($query) => $query->where('type', 'BAG_STATUS'))
                     ->required(),
             ]);
     }
@@ -48,44 +69,83 @@ class BagResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('bag_number')->searchable(),
                 Tables\Columns\TextColumn::make('seal_number')->searchable(),
-                Tables\Columns\TextColumn::make('weight'),
-                Tables\Columns\TextColumn::make('sourceHub.name')->searchable(),
-                Tables\Columns\TextColumn::make('destinationHub.name')->searchable(),
+                Tables\Columns\TextColumn::make('shipment_count')->label('Shipments'),
+                Tables\Columns\TextColumn::make('total_weight')->label('Weight'),
+                Tables\Columns\TextColumn::make('source.name')->label('Source')->searchable(),
+                Tables\Columns\TextColumn::make('destination.name')->label('Destination')->searchable(),
                 Tables\Columns\TextColumn::make('status.name')->badge(),
                 Tables\Columns\TextColumn::make('created_at')->dateTime()->sortable(),
             ])
             ->filters([
-                //
+                Tables\Filters\TrashedFilter::make(),
             ])
             ->actions([
                 Tables\Actions\ViewAction::make(),
-                Tables\Actions\EditAction::make(),
+                Tables\Actions\EditAction::make()
+                    ->visible(fn (Bag $record) => $record->status && $record->status->code === 'OPEN'),
                 Tables\Actions\Action::make('sealBag')
                     ->label('Seal')
                     ->icon('heroicon-o-lock-closed')
+                    ->visible(fn (Bag $record) => $record->status && $record->status->code === 'OPEN')
                     ->form([
                         Forms\Components\TextInput::make('seal_number')->required()
                     ])
-                    ->action(fn (array $data, Bag $record) => app(\App\Services\BagService::class)->sealBag($record->id, $data['seal_number'])),
+                    ->action(function (array $data, Bag $record) {
+                        \Illuminate\Support\Facades\Gate::authorize('seal', $record);
+                        app(\App\Services\BagService::class)->sealBag($record->id, \App\Models\LkpStatus::where('code', 'SEALED')->where('type', 'BAG_STATUS')->first()->id, $data['seal_number']);
+                    }),
                 Tables\Actions\Action::make('dispatchBag')
                     ->label('Dispatch')
                     ->icon('heroicon-o-paper-airplane')
-                    ->action(fn (Bag $record) => app(\App\Services\BagService::class)->dispatchBag($record->id))
+                    ->visible(fn (Bag $record) => $record->status && $record->status->code === 'SEALED')
+                    ->action(function (Bag $record) {
+                        \Illuminate\Support\Facades\Gate::authorize('dispatch', $record);
+                        app(\App\Services\BagService::class)->dispatchBag($record->id, \App\Models\LkpStatus::where('code', 'DISPATCHED')->where('type', 'BAG_STATUS')->first()->id, auth()->id());
+                    })
                     ->requiresConfirmation(),
                 Tables\Actions\Action::make('receiveBag')
                     ->label('Receive')
                     ->icon('heroicon-o-inbox-arrow-down')
-                    ->action(fn (Bag $record) => app(\App\Services\BagService::class)->receiveBag($record->id))
+                    ->visible(fn (Bag $record) => $record->status && $record->status->code === 'DISPATCHED')
+                    ->action(function (Bag $record) {
+                        \Illuminate\Support\Facades\Gate::authorize('receive', $record);
+                        app(\App\Services\BagService::class)->receiveBag($record->id, \App\Models\LkpStatus::where('code', 'RECEIVED')->where('type', 'BAG_STATUS')->first()->id, auth()->id());
+                    })
                     ->requiresConfirmation(),
-                Tables\Actions\Action::make('printBagLabel')
-                    ->label('Print Label')
+                Tables\Actions\Action::make('cancelBag')
+                    ->label('Cancel')
+                    ->icon('heroicon-o-x-circle')
+                    ->color('danger')
+                    ->visible(fn (Bag $record) => $record->status && $record->status->code === 'OPEN')
+                    ->action(function (Bag $record) {
+                        \Illuminate\Support\Facades\Gate::authorize('cancel', $record);
+                        app(\App\Services\BagService::class)->cancelBag($record->id, auth()->id());
+                    })
+                    ->requiresConfirmation(),
+                Tables\Actions\Action::make('print_bag')
+                    ->label('Print Bag Label')
                     ->icon('heroicon-o-printer')
-                    ->action(fn (Bag $record) => null)
+                    ->url(fn ($record) => route('admin.print.label', ['type' => 'bag', 'id' => $record->id]))
                     ->openUrlInNewTab(),
+
+                Tables\Actions\DeleteAction::make()
+                    ->visible(fn (Bag $record) => $record->status && in_array($record->status->code, ['OPEN', 'CANCELLED'])),
+                Tables\Actions\RestoreAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\BulkAction::make('bulk_print_bags')
+                        ->label('Print Bags')
+                        ->icon('heroicon-o-printer')
+                        ->action(fn (\Illuminate\Database\Eloquent\Collection $records) => 
+                            redirect()->to(route('admin.print.bulk', [
+                                'type' => 'bag', 
+                                'ids' => $records->pluck('id')->join(',')
+                            ]))
+                        )
+                        ->deselectRecordsAfterCompletion(),
                     Tables\Actions\DeleteBulkAction::make(),
+                    Tables\Actions\RestoreBulkAction::make(),
                 ]),
             ]);
     }
@@ -105,5 +165,43 @@ class BagResource extends Resource
             'view' => Pages\ViewBag::route('/{record}'),
             'edit' => Pages\EditBag::route('/{record}/edit'),
         ];
+    }
+
+    public static function getEloquentQuery(): \Illuminate\Database\Eloquent\Builder
+    {
+        $query = parent::getEloquentQuery()
+            ->withoutGlobalScopes([
+                \Illuminate\Database\Eloquent\SoftDeletingScope::class,
+            ])
+            ->with([
+                'source',
+                'destination',
+                'status'
+            ]);
+        $user = auth()->user();
+
+        if ($user->hasRole('Branch Manager')) {
+            $query->where(function ($q) use ($user) {
+                $q->where(function ($sq) use ($user) {
+                    $sq->where('source_type', \App\Models\Branch::class)
+                       ->where('source_id', $user->branch_id);
+                })->orWhere(function ($dq) use ($user) {
+                    $dq->where('destination_type', \App\Models\Branch::class)
+                       ->where('destination_id', $user->branch_id);
+                });
+            });
+        } elseif ($user->hasRole('Hub Manager')) {
+            $query->where(function ($q) use ($user) {
+                $q->where(function ($sq) use ($user) {
+                    $sq->where('source_type', \App\Models\Hub::class)
+                       ->where('source_id', $user->hub_id);
+                })->orWhere(function ($dq) use ($user) {
+                    $dq->where('destination_type', \App\Models\Hub::class)
+                       ->where('destination_id', $user->hub_id);
+                });
+            });
+        }
+
+        return $query;
     }
 }

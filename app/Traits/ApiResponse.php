@@ -3,30 +3,33 @@
 namespace App\Traits;
 
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Str;
 
 trait ApiResponse
 {
     /**
-     * Return a success JSON response.
+     * Standard success response.
      */
-    protected function success(mixed $data = null, string $message = 'Success', int $code = 200): JsonResponse
+    protected function success(mixed $data = [], string $message = 'Success', int $statusCode = 200): JsonResponse
     {
         return response()->json([
             'success' => true,
             'message' => $message,
             'data' => $data,
-        ], $code);
+        ], $statusCode);
     }
 
     /**
-     * Return an error JSON response.
+     * Standard error response.
      */
-    protected function error(string $message = 'Error', int $code = 400, mixed $data = null): JsonResponse
+    protected function error(string $message, string $errorCode = 'ERR_INTERNAL', array $errors = [], int $statusCode = 400, string $traceId = null): JsonResponse
     {
         return response()->json([
             'success' => false,
+            'error_code' => $errorCode,
+            'trace_id' => $traceId ?? request()->header('X-Request-ID') ?? (string) Str::uuid(),
             'message' => $message,
-            'data' => $data,
-        ], $code);
+            'errors' => $errors,
+        ], $statusCode);
     }
 }

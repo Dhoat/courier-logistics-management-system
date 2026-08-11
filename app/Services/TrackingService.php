@@ -35,9 +35,10 @@ class TrackingService
         string $statusId, 
         ?string $location = null, 
         ?string $remarks = null, 
-        ?string $updatedBy = null
+        ?string $updatedBy = null,
+        bool $syncStatus = true
     ): TrackingHistory {
-        return DB::transaction(function () use ($shipmentId, $statusId, $location, $remarks, $updatedBy) {
+        return DB::transaction(function () use ($shipmentId, $statusId, $location, $remarks, $updatedBy, $syncStatus) {
             
             // Create the history record
             $trackingRecord = $this->trackingHistoryRepository->create([
@@ -48,8 +49,10 @@ class TrackingService
                 'updated_by' => $updatedBy,
             ]);
 
-            // Sync the shipment master table status
-            $this->shipmentRepository->update($shipmentId, ['status_id' => $statusId]);
+            if ($syncStatus) {
+                // Sync the shipment master table status
+                $this->shipmentRepository->update($shipmentId, ['status_id' => $statusId]);
+            }
 
             return $trackingRecord;
         });

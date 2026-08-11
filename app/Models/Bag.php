@@ -5,12 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Bag extends Model
 {
-    use HasUuids, HasFactory;
+    use HasUuids, SoftDeletes, HasFactory;
 
     protected $table = 'bags';
 
@@ -20,6 +21,14 @@ class Bag extends Model
         'weight',
         'source_hub_id',
         'destination_hub_id',
+        'source_type',
+        'source_id',
+        'destination_type',
+        'destination_id',
+        'shipment_count',
+        'total_weight',
+        'total_cod_amount',
+        'created_by',
         'status_id',
     ];
 
@@ -40,6 +49,21 @@ class Bag extends Model
         return $this->belongsTo(Hub::class, 'destination_hub_id');
     }
 
+    public function source()
+    {
+        return $this->morphTo();
+    }
+
+    public function destination()
+    {
+        return $this->morphTo();
+    }
+
+    public function createdBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
     public function status(): BelongsTo
     {
         return $this->belongsTo(LkpStatus::class, 'status_id');
@@ -48,5 +72,11 @@ class Bag extends Model
     public function bagShipments(): HasMany
     {
         return $this->hasMany(BagShipment::class);
+    }
+
+    protected static function booted()
+    {
+        static::addGlobalScope(new \App\Models\Scopes\BranchScope);
+        static::addGlobalScope(new \App\Models\Scopes\HubScope);
     }
 }

@@ -14,16 +14,29 @@ class ShipmentScan extends Model
 
     protected $fillable = [
         'shipment_id',
+        'bag_id',
         'scan_type',
         'scanned_by',
         'location_type',
         'location_id',
         'remarks',
+        'scanned_at',
+        'device_info',
+        'request_id',
+    ];
+
+    protected $casts = [
+        'scanned_at' => 'datetime',
     ];
 
     public function shipment(): BelongsTo
     {
         return $this->belongsTo(Shipment::class);
+    }
+
+    public function bag(): BelongsTo
+    {
+        return $this->belongsTo(Bag::class);
     }
 
     public function scannedBy(): BelongsTo

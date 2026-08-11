@@ -41,24 +41,62 @@ class TrackingPublicService
         // Format timeline safely
         $timeline = $trackingHistories->map(function ($history) {
             return [
-                'status' => $history->status->name ?? 'Unknown',
-                'location' => $history->location,
-                'remarks' => $history->remarks,
-                'date' => $history->created_at->format('d M Y, h:i A'),
+                'status' => $history->status->code ?? 'Unknown',
+                'description' => $history->remarks,
+                'timestamp' => $history->created_at->format('Y-m-d\TH:i:s\Z'),
+                'location' => $history->location ?? 'Unknown',
             ];
         })->values()->toArray();
 
-        // Calculate expected delivery safely (assuming 3 days from shipment date for demo)
-        $expectedDelivery = $shipment->shipment_date ? Carbon::parse($shipment->shipment_date)->addDays(3)->format('d M Y') : 'TBD';
+        // Check for Return Journey
+        $returnJourney = null;
+        $cancelledStatusId = \App\Models\LkpStatus::where('code', 'RTO_CANCELLED')->value('id');
+        $rtoChild = Shipment::where('parent_shipment_id', $shipment->id)
+            ->when($cancelledStatusId, function ($query) use ($cancelledStatusId) {
+                return $query->where('status_id', '!=', $cancelledStatusId);
+            })
+            ->latest()
+            ->first();
 
-        return [
+        if ($rtoChild) {
+            $rtoHistories = TrackingHistory::with('status')
+                ->where('shipment_id', $rtoChild->id)
+                ->orderBy('created_at', 'asc')
+                ->get();
+
+            $rtoTimeline = $rtoHistories->map(function ($history) {
+                return [
+                    'status' => $history->status->code ?? 'Unknown',
+                    'description' => $history->remarks,
+                    'timestamp' => $history->created_at->format('Y-m-d\TH:i:s\Z'),
+                    'location' => $history->location ?? 'Unknown',
+                ];
+            })->values()->toArray();
+
+            $returnJourney = [
+                'rto_awb_number' => $rtoChild->awb_number,
+                'history' => $rtoTimeline,
+            ];
+        }
+
+        // Calculate expected delivery safely (assuming 3 days from shipment date for demo)
+        $expectedDelivery = $shipment->shipment_date ? Carbon::parse($shipment->shipment_date)->addDays(3)->format('Y-m-d') : 'TBD';
+
+        $data = [
             'awb_number' => $shipment->awb_number,
-            'current_status' => $shipment->current_status_name ?? 'Unknown',
+            'status' => $shipment->current_status_name ?? 'Unknown',
             'origin' => $shipment->origin_city_name ?? 'Unknown',
             'destination' => $shipment->destination_city_name ?? 'Unknown',
-            'booking_date' => $shipment->shipment_date ? Carbon::parse($shipment->shipment_date)->format('d M Y') : 'Unknown',
+            'booking_date' => $shipment->shipment_date ? Carbon::parse($shipment->shipment_date)->format('Y-m-d') : 'Unknown',
             'expected_delivery' => $expectedDelivery,
-            'timeline' => $timeline,
+            'forward_journey' => $timeline,
         ];
+
+        if ($returnJourney) {
+            $data['return_journey'] = $returnJourney;
+        }
+
+        return collect($data)->toArray();
+
     }
 }

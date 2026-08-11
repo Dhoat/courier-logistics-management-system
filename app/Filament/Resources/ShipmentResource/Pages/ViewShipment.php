@@ -13,22 +13,6 @@ class ViewShipment extends ViewRecord
     {
         return [
             Actions\EditAction::make(),
-            Actions\Action::make('assignDriver')
-                ->label('Assign Driver')
-                ->icon('heroicon-o-truck')
-                ->form([
-                    \Filament\Forms\Components\Select::make('driver_id')
-                        ->label('Select Delivery Staff')
-                        ->options(\App\Models\User::role('Delivery Staff')->pluck('name', 'id'))
-                        ->required()
-                ])
-                ->action(function (array $data, \App\Models\Shipment $record): void {
-                    app(DeliveryService::class)->assignDeliveryStaff($record->id, $data['driver_id']);
-                    \Filament\Notifications\Notification::make()
-                        ->title('Driver Assigned Successfully')
-                        ->success()
-                        ->send();
-                }),
         ];
     }
 }

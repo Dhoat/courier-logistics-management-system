@@ -26,6 +26,16 @@ class InvoiceResource extends Resource
                     ->dehydrated(false)
                     ->helperText('Auto-generated upon creation.'),
                 Forms\Components\Select::make('customer_id')
+                    ->placeholder('Search customer by phone, name or email')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['mobile', 'id', 'name', 'email'])
+                    ->optionsLimit(20)
+                    
+                    ->placeholder('Search customer by phone, name or email')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['mobile', 'id', 'name', 'email'])
+                    ->optionsLimit(20)
+                    
                     ->relationship('customer', 'name')
                     ->required()
                     ->searchable(),
@@ -34,7 +44,17 @@ class InvoiceResource extends Resource
                     ->dehydrated(false)
                     ->numeric(),
                 Forms\Components\Select::make('status_id')
-                    ->relationship('status', 'name')
+                    ->placeholder('Select status...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name'])
+                    ->optionsLimit(20)
+                    ->preload()
+                    ->placeholder('Select status...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name'])
+                    ->optionsLimit(20)
+                    ->preload()
+                    ->relationship('status', 'name', fn ($query) => $query->where('type', 'FINANCE_STATUS'))
                     ->required(),
                 Forms\Components\DatePicker::make('issue_date')
                     ->required(),

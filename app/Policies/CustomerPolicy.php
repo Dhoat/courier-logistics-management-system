@@ -2,33 +2,46 @@
 
 namespace App\Policies;
 
-use App\Models\User;
 use App\Models\Customer;
+use Illuminate\Contracts\Auth\Authenticatable;
 
 class CustomerPolicy
 {
-    public function viewAny(User $user): bool
+    public function viewAny(Authenticatable $user): bool
     {
-        return $user->hasPermissionTo('view customers');
+        if ($user instanceof Customer) return false;
+        return method_exists($user, 'hasPermissionTo') && $user->hasPermissionTo('view customers');
     }
 
-    public function view(User $user, Customer $customer): bool
+    public function view(Authenticatable $user, Customer $customer): bool
     {
-        return $user->hasPermissionTo('view customers');
+        if ($user instanceof Customer) {
+            return $user->id === $customer->id;
+        }
+        return method_exists($user, 'hasPermissionTo') && $user->hasPermissionTo('view customers');
     }
 
-    public function create(User $user): bool
+    public function create(Authenticatable $user): bool
     {
-        return $user->hasPermissionTo('create customers');
+        if ($user instanceof Customer) return false;
+        return method_exists($user, 'hasPermissionTo') && $user->hasPermissionTo('create customers');
     }
 
-    public function update(User $user, Customer $customer): bool
+    public function update(Authenticatable $user, Customer $customer): bool
     {
-        return $user->hasPermissionTo('edit customers');
+        if ($user instanceof Customer) {
+            return $user->id === $customer->id;
+        }
+        return method_exists($user, 'hasPermissionTo') && $user->hasPermissionTo('edit customers');
     }
 
-    public function delete(User $user, Customer $customer): bool
+    public function delete(Authenticatable $user, Customer $customer): bool
     {
-        return $user->hasPermissionTo('delete customers');
+        return false; // Immutable ledger
+    }
+
+    public function forceDelete(Authenticatable $user, Customer $customer): bool
+    {
+        return false; // Immutable ledger
     }
 }

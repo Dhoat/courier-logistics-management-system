@@ -40,6 +40,55 @@ class CustomerService
     }
 
     /**
+     * Converts a Walk-In customer to a Registered customer based on a shipment's data.
+     */
+    public function convertWalkInCustomer(\App\Models\Shipment $shipment): Customer
+    {
+        return DB::transaction(function () use ($shipment) {
+            // 1. Create the new registered Customer
+            $customer = $this->createCustomer([
+                'name' => $shipment->sender_name_snapshot,
+                'mobile' => $shipment->sender_phone_snapshot,
+                'phone' => $shipment->sender_phone_snapshot,
+                'email' => $shipment->sender_email_snapshot ?? $shipment->sender_phone_snapshot . '@example.com', // fallback
+                'address' => $shipment->sender_address_snapshot ?? 'No address provided',
+                'gst_number' => $shipment->sender_gst_snapshot,
+                'credit_limit' => 0,
+                'outstanding_balance' => 0,
+            ]);
+
+            // 2. Update the shipment to belong to the registered customer
+            $shipment->update([
+                'sender_id' => $customer->id,
+                'sender_type' => \App\Enums\SenderType::REGISTERED,
+                'walkin_converted_at' => now(),
+            ]);
+
+            // 3. Log Tracking
+            app(\App\Services\TrackingService::class)->log(
+                $shipment,
+                $shipment->status->code ?? 'BOOKED',
+                'Converted Walk-In to Registered Customer',
+                auth()->id()
+            );
+
+            // 4. Log Audit
+            app(\App\Services\AuditService::class)->log(
+                $shipment,
+                'converted_to_registered',
+                $shipment->toArray(),
+                null,
+                auth()->id()
+            );
+
+            // 5. Notify
+            // app(\App\Services\NotificationService::class)->notify(...)
+
+            return $customer;
+        });
+    }
+
+    /**
      * Updates an existing customer.
      *
      * @param string $id

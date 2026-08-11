@@ -2,34 +2,45 @@
 
 namespace App\Policies;
 
-use App\Models\User;
 use App\Models\TrackingHistory;
+use Illuminate\Contracts\Auth\Authenticatable;
+use App\Models\Customer;
 
 class TrackingPolicy
 {
-    public function viewAny(User $user): bool
+    // Make Authenticatable optional for public tracking bypass
+    public function viewAny(?Authenticatable $user): bool
     {
-        return $user->hasPermissionTo('view tracking');
+        if (!$user) return true; // Public bypass
+        if ($user instanceof Customer) return true; // Customer bypass
+        return method_exists($user, 'hasPermissionTo') && $user->hasPermissionTo('view tracking');
     }
 
-    public function view(User $user, TrackingHistory $trackingHistory): bool
+    public function view(?Authenticatable $user, TrackingHistory $trackingHistory): bool
     {
-        return $user->hasPermissionTo('view tracking');
+        if (!$user) return true; // Public bypass
+        if ($user instanceof Customer) {
+            // Technically TrackingHistory belongs to a shipment, we rely on the controller to filter.
+            return true;
+        }
+        return method_exists($user, 'hasPermissionTo') && $user->hasPermissionTo('view tracking');
     }
 
-    public function create(User $user): bool
+    public function create(Authenticatable $user): bool
     {
-        // Delivery Staff has this permission in seeder, handles POD, status updates, exceptions.
-        return $user->hasPermissionTo('create tracking');
+        if ($user instanceof Customer) return false;
+        return method_exists($user, 'hasPermissionTo') && $user->hasPermissionTo('create tracking');
     }
 
-    public function update(User $user, TrackingHistory $trackingHistory): bool
+    public function update(Authenticatable $user, TrackingHistory $trackingHistory): bool
     {
-        return $user->hasPermissionTo('edit tracking');
+        if ($user instanceof Customer) return false;
+        return method_exists($user, 'hasPermissionTo') && $user->hasPermissionTo('edit tracking');
     }
 
-    public function delete(User $user, TrackingHistory $trackingHistory): bool
+    public function delete(Authenticatable $user, TrackingHistory $trackingHistory): bool
     {
-        return $user->hasPermissionTo('delete tracking');
+        if ($user instanceof Customer) return false;
+        return method_exists($user, 'hasPermissionTo') && $user->hasPermissionTo('delete tracking');
     }
 }

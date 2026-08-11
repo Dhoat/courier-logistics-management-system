@@ -29,6 +29,16 @@ class HubResource extends Resource
                     ->required()
                     ->maxLength(255),
                 Forms\Components\Select::make('city_id')
+                    ->placeholder('Search city...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name'])
+                    ->optionsLimit(20)
+                    ->preload()
+                    ->placeholder('Search city...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name'])
+                    ->optionsLimit(20)
+                    ->preload()
                     ->relationship('city', 'name')
                     ->required(),
                 Forms\Components\Textarea::make('address')
@@ -37,7 +47,17 @@ class HubResource extends Resource
                 Forms\Components\TextInput::make('contact_number')
                     ->maxLength(255),
                 Forms\Components\Select::make('status_id')
-                    ->relationship('status', 'name')
+                    ->placeholder('Select status...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name'])
+                    ->optionsLimit(20)
+                    ->preload()
+                    ->placeholder('Select status...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name'])
+                    ->optionsLimit(20)
+                    ->preload()
+                    ->relationship('status', 'name', fn ($query) => $query->where('type', 'HUB_STATUS'))
                     ->required(),
             ]);
     }

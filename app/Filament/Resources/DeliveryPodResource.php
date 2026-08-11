@@ -27,6 +27,16 @@ class DeliveryPodResource extends Resource
         return $form
             ->schema([
                 Forms\Components\Select::make('shipment_id')
+                    ->placeholder('Search shipment (AWB)...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['awb_number'])
+                    ->optionsLimit(20)
+                    
+                    ->placeholder('Search shipment (AWB)...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['awb_number'])
+                    ->optionsLimit(20)
+                    
                     ->relationship('shipment', 'awb_number')
                     ->disabled(),
                 Forms\Components\TextInput::make('receiver_name')
@@ -41,6 +51,16 @@ class DeliveryPodResource extends Resource
                     ->disabled()
                     ->columnSpanFull(),
                 Forms\Components\Select::make('delivered_by')
+                    ->placeholder('Search driver...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name', 'mobile'])
+                    ->optionsLimit(20)
+                    
+                    ->placeholder('Search driver...')
+                    ->selectablePlaceholder(false)
+                    ->searchable(['name', 'mobile'])
+                    ->optionsLimit(20)
+                    
                     ->relationship('deliveredBy', 'name')
                     ->disabled(),
             ]);

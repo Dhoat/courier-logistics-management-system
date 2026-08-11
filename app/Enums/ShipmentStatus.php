@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Enums;
+
+enum ShipmentStatus: string
+{
+    case BOOKED = 'BOOKED';
+    case NDR = 'NDR';
+    case RTO = 'RTO';
+    case READY_FOR_DELIVERY = 'READY FOR DELIVERY';
+    case OUT_FOR_DELIVERY = 'OOD';
+    case DELIVERED = 'DELIVERED';
+    case AT_DESTINATION_BRANCH = 'AT DESTINATION BRANCH';
+    case RTO_INITIATED = 'RTO_INITIATED';
+    case RTO_BAGGED = 'RTO_BAGGED';
+    case RTO_IN_TRANSIT = 'RTO_IN_TRANSIT';
+    case RTO_AT_ORIGIN_BRANCH = 'RTO_AT_ORIGIN_BRANCH';
+    case RTO_OUT_FOR_DELIVERY = 'RTO_OUT_FOR_DELIVERY';
+    case RTO_DELIVERED_TO_SENDER = 'RTO_DELIVERED_TO_SENDER';
+    case RTO_CANCELLED = 'RTO_CANCELLED';
+}

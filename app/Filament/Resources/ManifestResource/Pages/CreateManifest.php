@@ -10,8 +10,11 @@ class CreateManifest extends CreateRecord
 
     protected function handleRecordCreation(array $data): Model
     {
+        // Add created_by manually
+        $data['created_by'] = auth()->id();
+
         // Intercept standard create and route to ManifestService
         $service = app(\App\Services\ManifestService::class);
-        return $service->createManifest($data['source_type'], $data['source_id'], $data['destination_type'], $data['destination_id'], auth()->id());
+        return $service->createManifest($data);
     }
 }

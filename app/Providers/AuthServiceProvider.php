@@ -45,6 +45,7 @@ class AuthServiceProvider extends ServiceProvider
         Bag::class => BagPolicy::class,
         Invoice::class => InvoicePolicy::class,
         SystemSetting::class => SettingPolicy::class,
+        \App\Models\AuditLog::class => \App\Policies\AuditLogPolicy::class,
     ];
 
     /**
@@ -53,8 +54,31 @@ class AuthServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Spatie Permission Super Admin Bypass
-        Gate::before(function ($user, $ability) {
-            return $user->hasRole('Super Admin') ? true : null;
+        Gate::before(function ($user, $ability, $arguments) {
+            // Enterprise Hardening: Audit Logs are strictly immutable even for Super Admin
+            $isAuditLog = false;
+            if (!empty($arguments[0])) {
+                if ($arguments[0] === \App\Models\AuditLog::class || $arguments[0] instanceof \App\Models\AuditLog) {
+                    $isAuditLog = true;
+                }
+            }
+
+            if ($isAuditLog && in_array($ability, ['create', 'update', 'delete', 'restore', 'forceDelete'])) {
+                return false;
+            }
+
+            if (!empty($arguments[0])) {
+                $modelClass = is_string($arguments[0]) ? $arguments[0] : get_class($arguments[0]);
+                if ($modelClass === \App\Models\Shipment::class && $ability === 'forceDelete') {
+                    return false;
+                }
+            }
+
+            if (method_exists($user, 'hasRole') && $user->hasRole('Super Admin')) {
+                return true;
+            }
+
+            return null;
         });
     }
 }

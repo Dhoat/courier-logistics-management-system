@@ -16,7 +16,10 @@ class BagFactory extends Factory
             'weight' => fake()->randomFloat(2, 5, 100),
             'source_hub_id' => Hub::factory(),
             'destination_hub_id' => Hub::factory(),
-            'status_id' => LkpStatus::factory(),
+            'status_id' => fn () => LkpStatus::firstOrCreate(
+                ['code' => 'OPEN'],
+                ['type' => 'BAG_STATUS', 'name' => 'Open', 'description' => 'Open Bag']
+            )->id,
         ];
     }
 }

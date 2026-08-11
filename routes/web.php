@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TrackingController;
+use App\Http\Controllers\Admin\LabelPrintController;
 
 /*
 |--------------------------------------------------------------------------
@@ -22,3 +23,7 @@ Route::get('/', function () {
 // Public Tracking Page
 Route::get('/tracking', [TrackingController::class, 'index'])->name('tracking');
 
+Route::middleware(['auth'])->prefix('admin/print')->group(function () {
+    Route::get('label/{type}/{id}', [LabelPrintController::class, 'print'])->name('admin.print.label');
+    Route::get('bulk/{type}', [LabelPrintController::class, 'printBulk'])->name('admin.print.bulk');
+});

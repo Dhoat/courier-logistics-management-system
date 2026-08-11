@@ -2,35 +2,48 @@
 
 namespace App\Policies;
 
-use App\Models\User;
 use App\Models\Invoice;
+use Illuminate\Contracts\Auth\Authenticatable;
+use App\Models\Customer;
 
 class InvoicePolicy
 {
-    public function viewAny(User $user): bool
+    public function viewAny(Authenticatable $user): bool
     {
-        if ($user->hasRole('Customer Support')) return false;
-        return $user->hasPermissionTo('view invoices');
+        if ($user instanceof Customer) return true;
+        
+        if (method_exists($user, 'hasRole') && $user->hasRole('Customer Support')) return false;
+        return method_exists($user, 'hasPermissionTo') && $user->hasPermissionTo('view invoices');
     }
 
-    public function view(User $user, Invoice $invoice): bool
+    public function view(Authenticatable $user, Invoice $invoice): bool
     {
-        if ($user->hasRole('Customer Support')) return false;
-        return $user->hasPermissionTo('view invoices');
+        if ($user instanceof Customer) {
+            return $invoice->customer_id === $user->id;
+        }
+
+        if (method_exists($user, 'hasRole') && $user->hasRole('Customer Support')) return false;
+        return method_exists($user, 'hasPermissionTo') && $user->hasPermissionTo('view invoices');
     }
 
-    public function create(User $user): bool
+    public function create(Authenticatable $user): bool
     {
-        return $user->hasPermissionTo('create invoices');
+        if ($user instanceof Customer) return false;
+        return method_exists($user, 'hasPermissionTo') && $user->hasPermissionTo('create invoices');
     }
 
-    public function update(User $user, Invoice $invoice): bool
+    public function update(Authenticatable $user, Invoice $invoice): bool
     {
-        return $user->hasPermissionTo('edit invoices');
+        return false; // Invoices are immutable
     }
 
-    public function delete(User $user, Invoice $invoice): bool
+    public function delete(Authenticatable $user, Invoice $invoice): bool
     {
-        return $user->hasPermissionTo('delete invoices');
+        return false; // Invoices are immutable
+    }
+
+    public function forceDelete(Authenticatable $user, Invoice $invoice): bool
+    {
+        return false; // Invoices are immutable
     }
 }

@@ -2,35 +2,35 @@
 
 namespace App\Policies;
 
-use App\Models\User;
+use Illuminate\Contracts\Auth\Authenticatable;
 use App\Models\SystemSetting;
 
 class SettingPolicy
 {
-    public function viewAny(User $user): bool
+    public function viewAny(Authenticatable $user): bool
     {
-        if ($user->hasRole('Customer Support')) return false;
-        return $user->hasPermissionTo('view settings');
+        if (method_exists($user, 'hasRole') && $user->hasRole('Customer Support')) return false;
+        return method_exists($user, 'hasPermissionTo') && $user->hasPermissionTo('view settings');
     }
 
-    public function view(User $user, SystemSetting $setting): bool
+    public function view(Authenticatable $user, SystemSetting $setting): bool
     {
-        if ($user->hasRole('Customer Support')) return false;
-        return $user->hasPermissionTo('view settings');
+        if (method_exists($user, 'hasRole') && $user->hasRole('Customer Support')) return false;
+        return method_exists($user, 'hasPermissionTo') && $user->hasPermissionTo('view settings');
     }
 
-    public function create(User $user): bool
+    public function create(Authenticatable $user): bool
     {
-        return $user->hasPermissionTo('create settings');
+        return method_exists($user, 'hasPermissionTo') && $user->hasPermissionTo('create settings');
     }
 
-    public function update(User $user, SystemSetting $setting): bool
+    public function update(Authenticatable $user, SystemSetting $setting): bool
     {
-        return $user->hasPermissionTo('edit settings');
+        return method_exists($user, 'hasPermissionTo') && $user->hasPermissionTo('edit settings');
     }
 
-    public function delete(User $user, SystemSetting $setting): bool
+    public function delete(Authenticatable $user, SystemSetting $setting): bool
     {
-        return $user->hasPermissionTo('delete settings');
+        return method_exists($user, 'hasPermissionTo') && $user->hasPermissionTo('delete settings');
     }
 }

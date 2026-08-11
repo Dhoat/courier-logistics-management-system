@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             NumberSequenceSeeder::class,
             RolesAndPermissionsSeeder::class,
             StatusSeeder::class,
+            LkpStatusesSeeder::class,
             ParcelTypeSeeder::class,
             ZoneSeeder::class,
             CitySeeder::class,
