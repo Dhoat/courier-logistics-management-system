@@ -33,7 +33,9 @@ return Application::configure(basePath: dirname(__DIR__))
         }
     )
     ->withMiddleware(function (Middleware $middleware) {
-        $middleware->alias([
+                  $middleware->trustProxies(at: '*');
+      
+  $middleware->alias([
             'api.version' => \App\Http\Middleware\ApiVersionMiddleware::class,
             'idempotency' => \App\Http\Middleware\EnsureIdempotency::class,
             'driver.version' => \App\Http\Middleware\EnforceDriverAppVersion::class,
