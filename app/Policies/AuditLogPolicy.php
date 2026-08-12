@@ -4,23 +4,37 @@ namespace App\Policies;
 
 use Illuminate\Contracts\Auth\Authenticatable;
 use App\Models\AuditLog;
+use Spatie\Permission\Exceptions\PermissionDoesNotExist;
 
 class AuditLogPolicy
 {
-    public function viewAny(Authenticatable $user): bool
+    private function userHasPermission(Authenticatable $user, string $permission): bool
     {
         if (!method_exists($user, 'hasPermissionTo')) {
             return false;
         }
-        return $user->hasPermissionTo('view audit_logs') || (method_exists($user, 'hasRole') && $user->hasRole('Super Admin'));
+
+        try {
+            return $user->hasPermissionTo($permission);
+        } catch (PermissionDoesNotExist $e) {
+            return false;
+        }
+    }
+
+    public function viewAny(Authenticatable $user): bool
+    {
+        if (method_exists($user, 'hasRole') && $user->hasRole('Super Admin')) {
+            return true;
+        }
+        return $this->userHasPermission($user, 'view audit_logs');
     }
 
     public function view(Authenticatable $user, AuditLog $auditLog): bool
     {
-        if (!method_exists($user, 'hasPermissionTo')) {
-            return false;
+        if (method_exists($user, 'hasRole') && $user->hasRole('Super Admin')) {
+            return true;
         }
-        return $user->hasPermissionTo('view audit_logs') || (method_exists($user, 'hasRole') && $user->hasRole('Super Admin'));
+        return $this->userHasPermission($user, 'view audit_logs');
     }
 
     public function create(Authenticatable $user): bool
